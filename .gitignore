@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+dist/
+.env
+.env.*
+!.env.example
+*.pdf
+apps/api/tmp/
+tectonic.exe
+# Personal resume text used for local parser testing
+ref.txt
+
+# Supabase CLI link state (project ref, local only)
+supabase/.temp/

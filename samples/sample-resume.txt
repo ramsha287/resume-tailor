@@ -1,0 +1,37 @@
+Jordan Sample
+555-010-0199 | jordan.sample@example.com | https://github.com/jordan-sample
+
+Summary
+Backend engineer who builds Python APIs and data pipelines on AWS.
+
+Technical Skills
+Programming: Python, SQL, TypeScript
+Backend: FastAPI, Node.js, REST APIs
+Cloud & Tools: AWS, Docker, Git
+
+Experience
+Software Engineer                                   Jan 2024 – Present
+Example Corp, Austin, TX
+− Built REST APIs with FastAPI for internal reporting tools.
+− Deployed services on AWS using Docker and EC2.
+Software Engineering Intern                         Jun 2023 – Dec 2023
+Sample Labs, Remote
+− Wrote Python scripts to clean and validate billing data.
+
+Projects
+Document Search
+Python, FAISS, FastAPI
+− Indexed documents with FAISS for semantic search.
+− Served search results through a FastAPI endpoint.
+
+Education
+State University                                    2019 – 2023
+B.S. Computer Science
+GPA: 3.7
+
+Certifications
+− AWS Certified Developer – Associate
+
+Publications
+Faster Document Retrieval for Small Teams                         2024
+Example Workshop on Search Systems
