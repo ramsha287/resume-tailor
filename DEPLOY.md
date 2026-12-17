@@ -1,15 +1,15 @@
-# Deploying Resume Tailor
+# Running your own Resume Tailor server
 
-When you're done, clients install the extension from the Chrome Web Store, sign up, add their own AI key once, and tailor resumes in one click. You never pay for anyone's AI use.
+Most people don't need this: `npm run build:extension` uses the public server (see the README). Follow this guide to host your own copy, for example for privacy, or to run it for a group. Users then build the extension against your server, or install it from the Chrome Web Store if you publish it there (step 4, optional).
 
 | Part | Where it runs | Cost |
 |---|---|---|
 | Database and sign-in | Supabase | Free tier |
 | API and PDF builder | Any Docker host. This guide uses Render. | Free (sleeps when idle), or about $7/month always on |
-| Extension | Chrome Web Store | $5, paid once, for the developer account |
-| AI | Each client's own key | $0 to you |
+| Extension | Users build it themselves, or the Chrome Web Store | $0, or $5 once for a Store developer account |
+| AI | Each user's own key | $0 to you |
 
-Follow the steps in order. Step 5 needs the extension ID, which you only get in step 4.
+Follow the steps in order. Steps 4 and 5 apply only if you publish to the Chrome Web Store.
 
 ## 1. Supabase (database and sign-in)
 
@@ -69,7 +69,7 @@ Serve it over HTTPS.
 2. Build it and zip the `dist` folder:
 
    ```sh
-   npm run build --workspace @resume-tailor/extension
+   npm run build:extension:custom
    ```
 
    On Windows PowerShell:
@@ -80,7 +80,10 @@ Serve it over HTTPS.
 
 3. Load `apps/extension/dist` unpacked in Chrome once and run through the whole flow against the live API before you submit it.
 
-## 4. Chrome Web Store
+## 4. Chrome Web Store (optional)
+
+Skip this if your users build the extension themselves (`npm run build:extension:custom` with your values in `apps/extension/.env`).
+
 
 1. Register at the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole). There's a one-time $5 fee.
 2. Click **New item** and upload `resume-tailor.zip`. **The item ID shown now is your extension ID**; you need it in step 5.
@@ -98,6 +101,8 @@ Serve it over HTTPS.
 5. Submit for review. It usually takes a few days.
 
 ## 5. Allow the extension to call your API
+
+Only do this if you publish to the Chrome Web Store. If users build the extension themselves, every copy gets a different ID, so leave `ALLOWED_ORIGINS` empty. Any Chrome extension may then call the API, which is safe because every request still needs a signed-in user.
 
 Back in Render, set:
 

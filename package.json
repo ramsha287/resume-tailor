@@ -6,6 +6,8 @@
     "packages/*"
   ],
   "scripts": {
+    "build:extension": "npm run build:hosted --workspace @resume-tailor/extension",
+    "build:extension:custom": "npm run build --workspace @resume-tailor/extension",
     "dev:api": "npm run dev --workspace @resume-tailor/api",
     "dev:extension": "npm run dev --workspace @resume-tailor/extension",
     "build": "npm run build --workspaces",

@@ -1,8 +1,8 @@
 # Resume Tailor privacy policy
 
-_Last updated: [DATE]_
+_Last updated: December 17, 2026_
 
-Resume Tailor is a Chrome extension that tailors your resume to a job posting. It is run by [YOUR NAME OR COMPANY] ("we"). Contact: [CONTACT EMAIL].
+Resume Tailor is an open-source Chrome extension that tailors your resume to a job posting. This policy covers the public Resume Tailor server, which the default build of the extension uses. It is run by Ramsha Arshad. Contact: arshadramsha0077@gmail.com.
 
 ## What we store
 
@@ -24,7 +24,7 @@ Your data is protected by row-level security, so each account can read only its 
 
 - **The AI provider you choose** (for example Google Gemini, Groq, OpenRouter, OpenAI or Anthropic) receives the job posting and the parts of your profile needed for tailoring: your summary, skills, experience and projects. Your contact details are not sent to it. That provider's own terms and privacy policy apply. Some free tiers allow the provider to use requests to improve its products.
 - **Supabase** hosts our database and sign-in.
-- **[YOUR HOSTING PROVIDER]** runs our server.
+- **Render** runs our server.
 
 We do not sell your data, use it for advertising, or share it with anyone else.
 
@@ -34,8 +34,10 @@ The extension reads a page only when you click **Capture this page**, and only t
 
 ## Deleting your data
 
-Email [CONTACT EMAIL] from your account address. We will delete your account and all of its records within 30 days.
+Email arshadramsha0077@gmail from your account address. We will delete your account and all of its records within 30 days.
 
 ## Changes
 
 If this policy changes, we will update the date above and describe the changes in the extension's store listing.
+
+If you use a copy of the extension built to use someone else's server, that server's operator is responsible for your data, not us.

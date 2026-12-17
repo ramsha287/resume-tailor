@@ -1,6 +1,28 @@
 # Resume Tailor
 
-A Chrome extension and API that tailor your resume to a job posting. The resume only uses facts you entered: the AI rewords and reorders, and a guardrail removes anything it adds.
+A free, open-source Chrome extension that tailors your resume to a job posting. The resume only uses facts you entered: the AI rewords and reorders, and a guardrail removes anything it adds. You bring your own AI key, and Google Gemini and Groq have free tiers.
+
+## Install (about 5 minutes)
+
+You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 20 or newer.
+
+```sh
+git clone https://github.com/ramsha287/resume-tailor.git
+cd resume-tailor
+npm install
+npm run build:extension
+```
+
+Then load it in Chrome:
+
+1. Open `chrome://extensions` and turn on **Developer mode** (top right).
+2. Click **Load unpacked** and choose the `apps/extension/dist` folder.
+3. Pin **Resume Tailor** from the puzzle-piece menu and open it.
+4. Create an account, then click **AI:** in the header and add a key. A free Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) works well.
+
+This build uses the public Resume Tailor server, so your account and resumes are stored there; see [PRIVACY.md](PRIVACY.md). The server runs on a free plan, so the first request after a quiet period can take about a minute while it wakes up. To keep everything on your own infrastructure instead, see [Run your own server](#run-your-own-server).
+
+**Updating:** run `git pull`, then `npm install` and `npm run build:extension` again, and click the reload icon on the extension in `chrome://extensions`.
 
 ## How it works
 
@@ -26,9 +48,9 @@ The key is stored only in the user's browser (`chrome.storage.local`, removed on
 
 Without a key, the API uses its own model (`LLM_BASE_URL`, Ollama by default), which is handy for development. **For a public deployment set `REQUIRE_USER_KEY=true`**, so a request without a key is refused instead of running on your server.
 
-## Setup
+## Run your own server
 
-This section sets up a local development copy. To put it online for clients, see [DEPLOY.md](DEPLOY.md).
+You need your own Supabase project, the API, and an extension built to use them. To put the API online, follow [DEPLOY.md](DEPLOY.md). To run everything on your computer, follow the steps below, then build the extension with `npm run build:extension:custom`. That build reads `apps/extension/.env` instead of the public server settings in `apps/extension/.env.hosted`.
 
 Requirements: Node 20+, a [Supabase](https://supabase.com) project, and [Tectonic](https://tectonic-typesetting.github.io) for PDFs.
 
@@ -56,7 +78,7 @@ Requirements: Node 20+, a [Supabase](https://supabase.com) project, and [Tectoni
 
    ```sh
    cp apps/extension/.env.example apps/extension/.env   # same Supabase values
-   npm run build --workspace @resume-tailor/extension
+   npm run build:extension:custom
    ```
 
    Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose `apps/extension/dist`. Then copy the extension ID into `ALLOWED_ORIGINS=chrome-extension://<id>` in `apps/api/.env` and restart the API.
@@ -116,3 +138,11 @@ Version 1 files, which stored education, certifications and publications as `"a 
 | `apps/api/src/profile.ts` | Profile schemas and upgrades from older formats |
 | `apps/api/src/parser.ts` | Plain-text resume parser (not yet used by the extension) |
 | `apps/extension/src/popup.tsx` | The extension UI |
+
+## Contributing
+
+Issues and pull requests are welcome. Run `npm test` before you open a pull request, and never commit a `.env` file or a real person's resume.
+
+## License
+
+[MIT](LICENSE)
