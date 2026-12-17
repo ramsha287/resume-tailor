@@ -2,7 +2,7 @@
 
 _Last updated: December 17, 2026_
 
-Resume Tailor is an open-source Chrome extension that tailors your resume to a job posting. This policy covers the public Resume Tailor server, which the default build of the extension uses. It is run by Ramsha Arshad. Contact: arshadramsha0077@gmail.com.
+Resume Tailor is an open-source Chrome extension that tailors your resume to a job posting. This policy covers the public Resume Tailor server, which the default build of the extension uses. It is run by Ramsha Arshad. Contact: 141670062+ramsha287@users.noreply.github.com.
 
 ## What we store
 
