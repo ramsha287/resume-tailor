@@ -12,3 +12,7 @@ ref.txt
 
 # Supabase CLI link state (project ref, local only)
 supabase/.temp/
+
+# Chrome Web Store build and upload zip
+apps/extension/dist-store/
+*.zip
